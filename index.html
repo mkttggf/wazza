@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وزّع — توزيع الميزانية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">و</span>
+      <div>
+        <h1>وزّع</h1>
+        <p>حط المبلغ، ووزّعه على مهامك</p>
+      </div>
+    </div>
+    <button class="ghost-btn" id="resetBtn" type="button">مسح الكل</button>
+  </header>
+
+  <main class="layout">
+    <section class="panel budget-panel">
+      <label class="field-label" for="totalInput">المبلغ الكلي</label>
+      <div class="total-input-wrap">
+        <input id="totalInput" type="number" min="0" step="0.01" placeholder="مثال: 3000" inputmode="decimal" />
+        <span class="currency">ر.س</span>
+      </div>
+
+      <div class="stats">
+        <article class="stat">
+          <span>المتبقي</span>
+          <strong id="remainingValue">0</strong>
+        </article>
+        <article class="stat">
+          <span>الموزّع</span>
+          <strong id="allocatedValue">0</strong>
+        </article>
+        <article class="stat" id="overStat" hidden>
+          <span>تجاوزت الميزانية</span>
+          <strong id="overValue">0</strong>
+        </article>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="chart" width="240" height="240"></canvas>
+        <div class="chart-center">
+          <small>المتبقي</small>
+          <b id="remainingPercent">100%</b>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel tasks-panel">
+      <div class="panel-head">
+        <h2>المهام</h2>
+        <span id="taskCount">0 مهام</span>
+      </div>
+
+      <form id="taskForm" class="task-form">
+        <input id="taskName" type="text" placeholder="اسم المهمة، مثل البنزين" required maxlength="40" />
+        <input id="taskAmount" type="number" min="0" step="0.01" placeholder="المبلغ" required inputmode="decimal" />
+        <button type="submit" class="primary-btn">إضافة</button>
+      </form>
+
+      <div class="presets" id="presets"></div>
+      <ul class="task-list" id="taskList"></ul>
+      <p class="empty" id="emptyState">ما فيه مهام بعد. أضف بنزين، أكل، أو أي شيء تبي توزّع عليه المبلغ.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
